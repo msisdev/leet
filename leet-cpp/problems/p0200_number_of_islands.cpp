@@ -5,15 +5,15 @@
 
 using namespace std;
 
+constexpr int dx[4] = {-1, 1, 0, 0};
+constexpr int dy[4] = {0, 0, -1, 1};
+
 class Solution {
 public:
     int m, n;
     vector<vector<bool>> check;
 
     void dfs(int x, int y, vector<vector<char>>& grid) {
-        if (x < 0 || m <= x || y < 0 || n <= y) {
-            return;
-        }
         if (check[x][y]) {
             return;
         }
@@ -22,10 +22,13 @@ public:
         }
 
         check[x][y] = true;
-        dfs(x - 1, y, grid);
-        dfs(x + 1, y, grid);
-        dfs(x, y - 1, grid);
-        dfs(x, y + 1, grid);
+        for (int d = 0; d < 4; d += 1) {
+            int X = x + dx[d];
+            int Y = y + dy[d];
+            if (0 <= X && X < m && 0 <= Y && Y < n) {
+                dfs(X, Y, grid);
+            }
+        }
     }
 
     int numIslands(vector<vector<char>>& grid) {
